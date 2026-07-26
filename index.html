@@ -1,0 +1,1470 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="臧雨晗 - AI产品经理 / B端产品经理个人简历网页" />
+  <title>臧雨晗 | AI产品经理 / B端产品经理</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2315171a'/%3E%3Cpath d='M18 18h28L26 46h22' fill='none' stroke='%23b7ef42' stroke-width='6' stroke-linecap='square' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --ink: #15171a;
+      --graphite: #303741;
+      --muted: #6c7480;
+      --line: #dce1e7;
+      --soft-line: #edf0f3;
+      --paper: #f7f5ef;
+      --panel: #ffffff;
+      --cyan: #00b9ad;
+      --red: #ee5347;
+      --lime: #b7ef42;
+      --blue: #2b74e8;
+      --shadow: 0 20px 58px rgba(21, 23, 26, .12);
+      --radius: 8px;
+      --mono: "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Consolas, monospace;
+      --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Inter, ui-sans-serif, system-ui, sans-serif;
+      --display: Avenir Next, "PingFang SC", "Hiragino Sans GB", Inter, ui-sans-serif, system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(21, 23, 26, .05) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(21, 23, 26, .045) 1px, transparent 1px),
+        var(--paper);
+      background-size: 68px 68px;
+      font-family: var(--sans);
+      letter-spacing: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .045;
+      z-index: 50;
+      background-image:
+        linear-gradient(90deg, rgba(0,0,0,.22) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(0,0,0,.14) 1px, transparent 1px);
+      background-size: 31px 31px, 37px 37px;
+      mix-blend-mode: multiply;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      border-bottom: 1px solid rgba(216, 221, 227, .76);
+      background: rgba(247, 245, 239, .86);
+      backdrop-filter: blur(16px);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      height: 64px;
+      margin: 0 auto;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--display);
+      font-weight: 840;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--ink);
+      background: var(--lime);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav a,
+    .mobile-panel a {
+      padding: 9px 11px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: var(--graphite);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      border-color: var(--line);
+      background: rgba(255, 255, 255, .7);
+      outline: none;
+    }
+
+    .mobile-menu,
+    .mobile-panel { display: none; }
+
+    main { overflow: hidden; }
+
+    .hero {
+      position: relative;
+      min-height: 760px;
+      padding: 112px 22px 56px;
+      display: grid;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    #signalCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: .82;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, .96fr) minmax(360px, .74fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 14px;
+    }
+
+    .eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .chip,
+    .skill-tag,
+    .award-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 6px 10px;
+      border: 1px solid rgba(21, 23, 26, .17);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      color: var(--graphite);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .chip {
+      font-family: var(--mono);
+      backdrop-filter: blur(12px);
+    }
+
+    .chip.hot { background: var(--lime); color: var(--ink); border-color: var(--ink); }
+    .chip.ai { background: rgba(0, 185, 173, .16); border-color: rgba(0, 185, 173, .42); }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-family: var(--display);
+      font-size: clamp(48px, 7.2vw, 92px);
+      line-height: 1.02;
+      letter-spacing: 0;
+      font-weight: 900;
+      text-wrap: balance;
+    }
+
+    .split-char {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    body.motion-ready .split-char {
+      opacity: 0;
+      transform: translateY(1.05em) rotateX(26deg);
+    }
+
+    body.motion-ready .split-in .split-char {
+      animation: splitRise .72s cubic-bezier(.2, .8, .2, 1) forwards;
+      animation-delay: calc(var(--char-index) * 34ms);
+    }
+
+    @keyframes splitRise {
+      to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+      }
+    }
+
+    .hero-subtitle {
+      margin: 20px 0 0;
+      color: var(--graphite);
+      font-size: clamp(18px, 2.1vw, 28px);
+      line-height: 1.38;
+      font-weight: 760;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--panel);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 740;
+      transition: transform .18s ease, background .18s ease, color .18s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn.primary { background: var(--ink); color: white; }
+    .btn.signal { background: var(--lime); color: var(--ink); }
+
+    .profile-photo-card {
+      position: relative;
+      margin: 0;
+      min-height: 238px;
+      border: 1px solid rgba(21, 23, 26, .26);
+      border-radius: var(--radius);
+      background: var(--ink);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transform: translateZ(0);
+    }
+
+    .profile-photo-card img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 16 / 11;
+      object-fit: cover;
+      object-position: 50% 58%;
+      filter: saturate(1.02) contrast(1.04);
+      transition: transform .7s cubic-bezier(.2, .8, .2, 1), filter .7s ease;
+    }
+
+    .profile-photo-card:hover img {
+      transform: scale(1.04);
+      filter: saturate(1.08) contrast(1.06);
+    }
+
+    .profile-photo-card figcaption {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: var(--radius);
+      background: rgba(21, 23, 26, .58);
+      color: white;
+      font-family: var(--mono);
+      font-size: 11px;
+      backdrop-filter: blur(14px);
+    }
+
+    .console {
+      border: 1px solid rgba(21, 23, 26, .26);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .78);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .console-head {
+      height: 44px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background: rgba(247, 245, 239, .78);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .lights { display: flex; gap: 7px; }
+    .lights i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+    .lights i:nth-child(1) { background: var(--red); }
+    .lights i:nth-child(2) { background: var(--lime); border: 1px solid rgba(21,23,26,.18); }
+    .lights i:nth-child(3) { background: var(--cyan); }
+
+    .company-index {
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .company-link {
+      display: grid;
+      grid-template-columns: 118px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      min-height: 82px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .76);
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+
+    .company-link:hover {
+      transform: translateY(-2px);
+      border-color: rgba(21, 23, 26, .34);
+      background: white;
+    }
+
+    .company-link strong {
+      font-size: 22px;
+      line-height: 1;
+      font-weight: 880;
+    }
+
+    .company-link span {
+      color: var(--graphite);
+      font-size: 14px;
+      line-height: 1.5;
+      font-weight: 650;
+    }
+
+    .company-link em {
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-style: normal;
+      white-space: nowrap;
+    }
+
+    .skill-cloud {
+      padding: 0 18px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      position: relative;
+      overflow: hidden;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+
+    .skill-tag::after {
+      content: "";
+      position: absolute;
+      top: -42%;
+      bottom: -42%;
+      left: -68%;
+      width: 42%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.82), transparent);
+      transform: rotate(18deg);
+      transition: left .62s ease;
+    }
+
+    .skill-tag:hover {
+      transform: translateY(-2px);
+      border-color: rgba(21, 23, 26, .34);
+      background: white;
+    }
+
+    .skill-tag:hover::after { left: 122%; }
+
+    section {
+      padding: 78px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      margin: 0 0 26px;
+      font-family: var(--display);
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: 1.05;
+      letter-spacing: 0;
+      font-weight: 880;
+    }
+
+    h3 { margin: 0; }
+
+    body.motion-ready .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .62s ease, transform .62s cubic-bezier(.2, .8, .2, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    body.motion-ready .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .basic-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .82);
+      padding: 20px;
+      box-shadow: 0 12px 34px rgba(21, 23, 26, .05);
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--soft-line);
+    }
+
+    .panel-title strong {
+      font-size: 18px;
+      font-weight: 820;
+    }
+
+    .panel-title span {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .info-list {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 12px 14px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .info-list dt {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .info-list dd {
+      margin: 0;
+      color: var(--graphite);
+      font-weight: 620;
+    }
+
+    .edu-list,
+    .intern-list,
+    .project-list,
+    .portfolio-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .edu-item {
+      padding: 14px;
+      border: 1px solid var(--soft-line);
+      border-radius: var(--radius);
+      background: #fbfbf8;
+    }
+
+    .edu-item .time,
+    .intern-time,
+    .project-meta {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .edu-item strong {
+      display: block;
+      margin: 6px 0;
+      font-size: 17px;
+    }
+
+    .edu-item p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.58;
+      font-size: 13px;
+    }
+
+    .award-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hobby-cloud {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .hobby-card {
+      position: relative;
+      min-height: 112px;
+      padding: 14px;
+      border: 1px solid var(--soft-line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.94), rgba(255,255,255,.66)),
+        radial-gradient(circle at 92% 8%, rgba(183,239,66,.38), transparent 34%);
+      overflow: hidden;
+    }
+
+    .hobby-card::after {
+      content: "";
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(21, 23, 26, .14);
+      border-radius: 50%;
+      background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(21,23,26,.08) 6px 7px);
+      opacity: .72;
+    }
+
+    .hobby-card span {
+      display: inline-flex;
+      margin-bottom: 12px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: white;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .hobby-card strong {
+      position: relative;
+      z-index: 1;
+      display: block;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .hobby-card p {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 13px;
+    }
+
+    .hobby-card.motion { background:
+      linear-gradient(135deg, rgba(255,255,255,.94), rgba(255,255,255,.68)),
+      radial-gradient(circle at 88% 18%, rgba(238,83,71,.28), transparent 34%);
+    }
+
+    .hobby-card.input { background:
+      linear-gradient(135deg, rgba(255,255,255,.94), rgba(255,255,255,.68)),
+      radial-gradient(circle at 88% 18%, rgba(43,116,232,.24), transparent 34%);
+    }
+
+    .award-gallery {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .award-thumb {
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0;
+      overflow: hidden;
+      background: white;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(21, 23, 26, .08);
+    }
+
+    .award-thumb img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .intern-card {
+      scroll-margin-top: 84px;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .86);
+      overflow: hidden;
+      box-shadow: 0 14px 38px rgba(21, 23, 26, .06);
+    }
+
+    .intern-side {
+      padding: 22px;
+      border-right: 1px solid var(--line);
+      background: #f2f5f1;
+    }
+
+    .intern-company {
+      margin: 8px 0 10px;
+      font-size: 26px;
+      line-height: 1.08;
+      font-weight: 880;
+    }
+
+    .intern-role {
+      color: var(--graphite);
+      font-size: 13px;
+      line-height: 1.5;
+      font-weight: 650;
+    }
+
+    .intern-body {
+      padding: 22px;
+    }
+
+    .intern-summary {
+      margin: 0 0 16px;
+      color: var(--graphite);
+      font-size: 15px;
+      line-height: 1.72;
+      font-weight: 540;
+    }
+
+    .work-points {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .work-points li {
+      display: grid;
+      grid-template-columns: 122px minmax(0, 1fr);
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--soft-line);
+      border-radius: var(--radius);
+      background: #fbfbf8;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.68;
+    }
+
+    .work-points strong {
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .project-card {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .86);
+      overflow: hidden;
+      box-shadow: 0 14px 38px rgba(21, 23, 26, .055);
+    }
+
+    .project-head {
+      padding: 20px;
+      border-right: 1px solid var(--line);
+      background: #f8faf8;
+    }
+
+    .project-head h3 {
+      margin: 8px 0 0;
+      font-size: 22px;
+      line-height: 1.18;
+    }
+
+    .project-body {
+      padding: 20px;
+    }
+
+    .project-body ul {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .project-body li {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .project-body strong { color: var(--ink); }
+
+    .portfolio-grid {
+      grid-template-columns: 1fr 1fr;
+      margin-top: 18px;
+    }
+
+    .portfolio-card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: 0 14px 38px rgba(21, 23, 26, .055);
+      transition: transform .18s ease, border-color .18s ease;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(21, 23, 26, .34);
+    }
+
+    .portfolio-card h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .portfolio-card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .portfolio-card span {
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .contact-card {
+      min-height: 112px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: 0 14px 38px rgba(21, 23, 26, .055);
+    }
+
+    .contact-card span {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .contact-card strong {
+      display: block;
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      padding: 30px 22px;
+      background: var(--ink);
+      color: rgba(255, 255, 255, .72);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(21, 23, 26, .72);
+      backdrop-filter: blur(14px);
+    }
+
+    .modal.open { display: flex; }
+
+    .close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      cursor: pointer;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .lightbox-img {
+      width: min(980px, 100%);
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: var(--radius);
+      background: white;
+    }
+
+    @media (max-width: 940px) {
+      .nav { display: none; }
+      .mobile-menu {
+        display: inline-flex;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 8px 10px;
+        background: rgba(255, 255, 255, .72);
+        cursor: pointer;
+      }
+
+      .mobile-panel {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        z-index: 39;
+        display: none;
+        padding: 12px 22px 18px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(247, 245, 239, .96);
+      }
+
+      .mobile-panel.open { display: grid; gap: 8px; }
+      .mobile-panel a { border-color: var(--line); background: white; border-radius: var(--radius); }
+
+      .hero-inner,
+      .hero-side,
+      .basic-grid,
+      .intern-card,
+      .project-card {
+        grid-template-columns: 1fr;
+      }
+
+      .intern-side,
+      .project-head {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .company-link {
+        grid-template-columns: 92px minmax(0, 1fr);
+      }
+
+      .company-link em {
+        grid-column: 2;
+      }
+
+      .award-gallery { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 620px) {
+      .topbar-inner { padding: 0 16px; }
+      .brand span:last-child { display: none; }
+      .hero { min-height: auto; padding: 92px 16px 42px; }
+      section { padding: 58px 16px; }
+      h1 { font-size: clamp(40px, 13vw, 58px); }
+      h2 { font-size: clamp(32px, 10vw, 44px); }
+      .profile-photo-card { min-height: 214px; }
+      .hero-actions .btn { width: 100%; }
+      .company-link,
+      .work-points li,
+      .contact-grid,
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+      .company-link em { grid-column: auto; }
+      .award-gallery { grid-template-columns: 1fr 1fr; }
+      .hobby-cloud { grid-template-columns: 1fr; }
+      .info-list { grid-template-columns: 76px 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      #signalCanvas { display: none; }
+      .split-char,
+      .reveal-item { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" aria-label="返回首页">
+        <span class="brand-mark">ZYH</span>
+        <span>臧雨晗 / Product Manager</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#basic">基本信息</a>
+        <a href="#internship">实习经历</a>
+        <a href="#projects">项目经历</a>
+        <a href="#contact">联系我</a>
+      </nav>
+      <button class="mobile-menu" type="button" id="menuButton" aria-label="打开菜单">菜单</button>
+    </div>
+    <div class="mobile-panel" id="mobilePanel">
+      <a href="#basic">基本信息</a>
+      <a href="#internship">实习经历</a>
+      <a href="#projects">项目经历</a>
+      <a href="#contact">联系我</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <canvas id="signalCanvas" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">
+            <span class="chip hot">2027 届硕士 · 随时到岗</span>
+            <span class="chip ai">AI产品经理 / B端产品经理</span>
+            <span class="chip">Alibaba · Meituan · Tongcheng</span>
+          </div>
+          <h1 data-split-text>臧雨晗</h1>
+          <p class="hero-subtitle">AI产品经理 / B端产品经理</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#basic">基本信息</a>
+            <a class="btn signal" href="#internship">实习经历</a>
+            <a class="btn" href="#projects">项目经历</a>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <figure class="profile-photo-card" aria-label="臧雨晗照片">
+            <img src="images/profile-photo.jpg" alt="臧雨晗个人照片">
+            <figcaption><span>ZYH</span><span>AI PM / B2B PM</span></figcaption>
+          </figure>
+
+          <aside class="console" aria-label="实习公司索引">
+            <div class="console-head">
+              <span>internship-index.run</span>
+              <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <div class="company-index">
+              <a class="company-link" href="#ali">
+                <strong>阿里国际</strong>
+                <span>AI产品经理 / 大促平台产品经理 · Lazada</span>
+                <em>2026.06-08</em>
+              </a>
+              <a class="company-link" href="#meituan">
+                <strong>美团</strong>
+                <span>营销平台产品经理 · Keeta</span>
+                <em>2026.02-05</em>
+              </a>
+              <a class="company-link" href="#tongcheng">
+                <strong>同程旅行</strong>
+                <span>HR产品经理 · 人力行政产品组</span>
+                <em>2025.10-2026.02</em>
+              </a>
+            </div>
+            <div class="skill-cloud" aria-label="能力标签">
+              <span class="skill-tag">AI Coding</span>
+              <span class="skill-tag">Codex</span>
+              <span class="skill-tag">Claude Code</span>
+              <span class="skill-tag">Cursor</span>
+              <span class="skill-tag">Trae</span>
+              <span class="skill-tag">数据分析</span>
+              <span class="skill-tag">SQL</span>
+              <span class="skill-tag">Stata / SPSS</span>
+              <span class="skill-tag">Axure</span>
+              <span class="skill-tag">X-mind</span>
+              <span class="skill-tag">产品思维</span>
+              <span class="skill-tag">流程重构</span>
+              <span class="skill-tag">Prompt 调优</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="basic">
+      <div class="wrap">
+        <h2>基本信息</h2>
+        <div class="basic-grid">
+          <div class="panel">
+            <div class="panel-title"><strong>个人信息</strong><span>PROFILE</span></div>
+            <dl class="info-list">
+              <dt>姓名</dt><dd>臧雨晗</dd>
+              <dt>年龄</dt><dd>23 岁</dd>
+              <dt>性别</dt><dd>女</dd>
+              <dt>民族</dt><dd>汉族</dd>
+              <dt>求职意向</dt><dd>AI产品经理 / B端产品经理</dd>
+              <dt>到岗时间</dt><dd>随时到岗</dd>
+              <dt>电话</dt><dd>17606271715</dd>
+              <dt>邮箱</dt><dd>zyhzzy612315@126.com</dd>
+            </dl>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title"><strong>教育背景</strong><span>EDUCATION</span></div>
+            <div class="edu-list">
+              <div class="edu-item">
+                <span class="time">2024.09 - 2027.06</span>
+                <strong>北京科技大学（211） · 技术经济及管理 · 硕士</strong>
+                <p>经济管理学院研究生会主席；成绩专业前 5%。</p>
+              </div>
+              <div class="edu-item">
+                <span class="time">2020.09 - 2024.06</span>
+                <strong>四川农业大学（211） · 工商管理 · 本科</strong>
+                <p>四川省优秀毕业生；商业协会会长。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title"><strong>核心证书</strong><span>CERTIFICATES</span></div>
+            <div class="award-cloud">
+              <span class="award-pill">CET-4</span>
+              <span class="award-pill">CET-6</span>
+              <span class="award-pill">ACCA</span>
+              <span class="award-pill">初级会计证书</span>
+              <span class="award-pill">品牌策划师初级证书</span>
+              <span class="award-pill">普通话二甲证书</span>
+              <span class="award-pill">国家励志奖学金</span>
+              <span class="award-pill">四川省优秀毕业生</span>
+              <span class="award-pill">四川省大学生综合素质A级证书</span>
+              <span class="award-pill">校级优秀毕业论文</span>
+              <span class="award-pill">校级优秀共青团员</span>
+              <span class="award-pill">校级优秀学生</span>
+              <span class="award-pill">校级优秀学生干部</span>
+              <span class="award-pill">三创省一（负责人）</span>
+              <span class="award-pill">大挑省二（负责人）</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title"><strong>个人爱好</strong><span>INTERESTS</span></div>
+            <div class="hobby-cloud">
+              <div class="hobby-card motion">
+                <span>STAGE</span>
+                <strong>唱歌 / 跳舞</strong>
+                <p>偏表达型爱好，适合把情绪、节奏和现场反馈转成可感知的输出。</p>
+              </div>
+              <div class="hobby-card input">
+                <span>INPUT</span>
+                <strong>追剧 / 小说</strong>
+                <p>稳定补充叙事、人物动机和用户心理观察，训练同理心与场景感。</p>
+              </div>
+              <div class="hobby-card">
+                <span>MOVE</span>
+                <strong>羽毛球 / 旅游</strong>
+                <p>用轻运动和城市探索切换状态，也保持对真实服务体验的敏感度。</p>
+              </div>
+              <div class="hobby-card">
+                <span>TASTE</span>
+                <strong>摄影 / 桌游 / 美食</strong>
+                <p>记录细节、观察规则、体验消费场景，保留一点非工作视角。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="award-gallery" aria-label="证书图片">
+          <button class="award-thumb" type="button" data-img="images/award-1.jpg"><img src="images/award-1.jpg" alt="国家励志奖学金"></button>
+          <button class="award-thumb" type="button" data-img="images/award-2.jpg"><img src="images/award-2.jpg" alt="四川省优秀毕业生"></button>
+          <button class="award-thumb" type="button" data-img="images/award-3.jpg"><img src="images/award-3.jpg" alt="ACCA"></button>
+          <button class="award-thumb" type="button" data-img="images/award-4.jpg"><img src="images/award-4.jpg" alt="社科奖全国高校市场营销大赛国家级一等奖"></button>
+          <button class="award-thumb" type="button" data-img="images/award-5.jpg"><img src="images/award-5.jpg" alt="全国高校商业精英挑战赛国家级一等奖"></button>
+          <button class="award-thumb" type="button" data-img="images/award-6.jpg"><img src="images/award-6.jpg" alt="全国大学生电子商务创新创意及创业挑战赛省级一等奖"></button>
+          <button class="award-thumb" type="button" data-img="images/award-7.jpg"><img src="images/award-7.jpg" alt="挑战杯省级二等奖"></button>
+          <button class="award-thumb" type="button" data-img="images/award-8.jpg"><img src="images/award-8.jpg" alt="正大杯市场调查与分析大赛省级三等奖"></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="internship">
+      <div class="wrap">
+        <h2>实习经历</h2>
+        <div class="intern-list">
+          <article class="intern-card" id="ali">
+            <div class="intern-side">
+              <span class="intern-time">2026.06 - 2026.08</span>
+              <div class="intern-company">阿里国际</div>
+              <div class="intern-role">AI产品经理 / 大促平台产品经理（Lazada）</div>
+            </div>
+            <div class="intern-body">
+              <p class="intern-summary">负责 Lazada 大促营销平台 AI GCP 产品设计，面向 6 个国家站点，推动会场搭建从人工配置向 AI Agent 自动编排升级。</p>
+              <ul class="work-points">
+                <li><strong>多 Agent 流程编排</strong><span>设计“统一入口 + 分层编排 + 三态兜底”的自动化搭建系统，联动上游招商 Agent 实现任务下发到页面上线全自动。三层会话架构各层独立上下文，编排层统一收口依赖检查与降级策略，两道人工卡点确保可控，同步打通 UNO 自动生图。</span></li>
+                <li><strong>Skill 体系与设计系统搭建</strong><span>按 Strategy → Page → 品池 → Module 链路编排核心 Skill，各 Skill 分别负责页面规划、楼层搭建、品池映射与模块收口。搭建素材知识库蒸馏 6 国真实线上配置，借助 D6、D9 设计规范金标构建设计系统，保障风格统一与翻译准确。</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="intern-card" id="meituan">
+            <div class="intern-side">
+              <span class="intern-time">2026.02 - 2026.05</span>
+              <div class="intern-company">美团</div>
+              <div class="intern-role">营销平台产品经理（Keeta）</div>
+            </div>
+            <div class="intern-body">
+              <p class="intern-summary">负责 Keeta 招商选品系统迭代，承接平台补贴工具及招选搭投全链路产品建设，独立负责 8+ 需求从 0 到 1，覆盖全球 7 个 region。</p>
+              <ul class="work-points">
+                <li><strong>招商流程重构</strong><span>针对大促场景运营需创建 20+ 个招商任务、BD 频繁提报错误的问题，推动引入主子活动结构并重新设计报名流程；通过聚合减少同一招商目标下的活动数量，提升主流用户和高频场景报名流程的效率和体验。</span></li>
+                <li><strong>规则与权限设计</strong><span>主导招商活动状态机重构及权限体系升级，引入 BD 提报审核流，消除状态展示混乱和权限依赖研发手动配置的问题；同步设计巴西市场供给锁价规则，覆盖巴西破独专项中商家审核流、平台追补系统等三个需求落地，提升巴西商品价格力建设。</span></li>
+                <li><strong>AI 落地</strong><span>针对科威特 2KD 活动运营需手动下载数据、配置白名单、制表、批量报名的流程，设计 AI Agent 与 Skill 结合自动化方案，串联数据筛选、表格生成、推送确认、执行报名全流程，运营操作从 4 步压缩为“触发 + 确认”2 步，BD 报名操作量减少 50%。</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="intern-card" id="tongcheng">
+            <div class="intern-side">
+              <span class="intern-time">2025.10 - 2026.02</span>
+              <div class="intern-company">同程旅行</div>
+              <div class="intern-role">HR产品经理（人力行政产品组）</div>
+            </div>
+            <div class="intern-body">
+              <p class="intern-summary">负责人力、行政等 B 端中后台产品设计与迭代，聚焦 AI 赋能与降本增效目标，覆盖招聘、OA、办公、采购、CRM、供应链系统及 AI 创新领域。</p>
+              <ul class="work-points">
+                <li><strong>双向需求捕捉与规划</strong><span>定期从同程体验平台与 1v1 访谈中收集业务反馈，定位产品体验优化点；同时研究飞书、钉钉、腾讯问卷等竞品设计，提炼可复用模式，推动 AI 寻才、智能汇报等创新方案走在业务需求之前。建立四象限评审机制，明确迭代优先级与资源分配。</span></li>
+                <li><strong>多项目闭环设计</strong><span>负责 AI 寻才、360 测评、智能汇报及程风起采购平台四大产品模块，累计完成 20+ 需求闭环。优化寻才任务触发逻辑、建立汇报项目的分级权限体系、设计礼品卡自动与手动双激活流程，平衡系统复杂度与使用体验。</span></li>
+                <li><strong>AI 产品技术实践</strong><span>依据业务场景选择 RAG 或智能体技术路线，参与工作流搭建与 Prompt 调优，提升任务执行准确率。为提升 OA 智能助手使用率，协调各垂直场景 AI 能力整合至统一入口，在用户高频操作路径中嵌入轻量触发点，推进“All in One”的产品形态。</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <h2>项目经历</h2>
+        <div class="project-list">
+          <article class="project-card">
+            <div class="project-head"><span class="project-meta">AI / 大促平台</span><h3>AI GCP 会场自动化搭建系统</h3></div>
+            <div class="project-body">
+              <ul>
+                <li><strong>需求分析：</strong>大促期间需为 6 国站点批量搭建会场页面，运营逐页手动配置楼层、样式与品池，搭建周期长且风格一致性难以保障。</li>
+                <li><strong>产品设计：</strong>建立统一会场编排 Agent，串联“活动创建 → 策略产出 → 页面搭建 → 运营审核”全链路。</li>
+                <li><strong>目标：</strong>将每个市场每场大促 3-4 天的人工搭建周期压缩为一条 Prompt 一键生成，目标覆盖 6 国 A+ 级活动。</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-head"><span class="project-meta">AI + RPA / 招聘</span><h3>AI 寻才</h3></div>
+            <div class="project-body">
+              <ul>
+                <li><strong>需求分析：</strong>通过 1v1 访谈，梳理出简历筛选低效费时等问题，明确 AI + RPA 自动化工具的核心价值，目标节省 HR 60% 时间。</li>
+                <li><strong>产品设计：</strong>负责按钮逻辑更改、寻才条件细化、搜索牛人以及自动问询等二期迭代工作。</li>
+                <li><strong>结果：</strong>从 11 月上线以来，产品抓取简历 5 万+ 份。</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-head"><span class="project-meta">AI 工作流 / OA</span><h3>智能汇报</h3></div>
+            <div class="project-body">
+              <ul>
+                <li><strong>需求分析：</strong>针对查找、对比周报效率低的痛点，明确员工、干部差异性功能需求，核心聚焦汇报模板、AI 分析方向。</li>
+                <li><strong>产品设计：</strong>搭建 AI 问一问工作流，支持检索并输出周报总结；设计 AI diff，展示与上周工作的自动对比。</li>
+                <li><strong>结果：</strong>产品使用满意度提升 33%。</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-head"><span class="project-meta">营销平台 / 架构升级</span><h3>招商系统架构升级</h3></div>
+            <div class="project-body">
+              <ul>
+                <li><strong>需求分析：</strong>拆解大促场景，各个 region 步入精细化运营阶段，每次需创建 10-20+ Task ID，BD 报错率高，运营人工修正耗费大。</li>
+                <li><strong>产品设计：</strong>重构框架，主活动承载共享配置，子活动承载门店范围、商品资质、折扣规则；商品三重校验前置，消除提交后报错断点。</li>
+                <li><strong>收益：</strong>大促任务数从 20+ 降至 ≤5，BD 报名和纠错人力投入降低 95%，运营创建招商任务人力投入节省 50%。</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-head"><span class="project-meta">状态机 / 审核流</span><h3>状态机重构 & 审核能力线上化</h3></div>
+            <div class="project-body">
+              <ul>
+                <li><strong>需求分析：</strong>美补出资活动需要业务线下审核收集报名数据，同时已报名活动状态不明确导致管理不便，系统权限需要研发手动配置。</li>
+                <li><strong>产品设计：</strong>将活动生命周期扩展为 7 个精确态，设计 BD 报名审核流程，定义 4 类角色，新增 7 类批量操作。</li>
+                <li><strong>收益：</strong>科威特审核人力投入由 9 PD 下降至 3 PD/次，KSA 销售提报人力投入由 8h 下降至 1.5h/人次。</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="portfolio-grid" aria-label="作品集">
+          <a class="portfolio-card" href="https://zangyuhan89-cpu.github.io/self-media-designer/" target="_blank" rel="noreferrer">
+            <h3>自媒体穿搭博主产品介绍图工具</h3>
+            <p>面向穿搭博主快速制作产品介绍图，支持衣服素材上传、页面布局拖拽调整、博主档案卡生成、标签制作、衣服介绍 AI 优化。</p>
+            <span>打开作品集 →</span>
+          </a>
+          <a class="portfolio-card" href="https://zangyuhan89-cpu.github.io/book-of-answers/" target="_blank" rel="noreferrer">
+            <h3>电子版答案之书</h3>
+            <p>面向用户问题抽取答案，支持手势交互模拟翻书特效；支持输入问题与心中默念问题两种模式，并基于抽取答案和问题生成定制化 AI 解读。</p>
+            <span>打开作品集 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <h2>联系我</h2>
+        <div class="contact-grid">
+          <a class="contact-card" href="mailto:zyhzzy612315@126.com"><span>EMAIL</span><strong>zyhzzy612315@126.com</strong></a>
+          <a class="contact-card" href="tel:17606271715"><span>PHONE</span><strong>17606271715</strong></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>臧雨晗 · AI产品经理 / B端产品经理</span>
+      <span>Resume Site / 2026</span>
+    </div>
+  </footer>
+
+  <div class="modal" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <button class="close" type="button" id="lightboxClose" aria-label="关闭">×</button>
+    <img class="lightbox-img" id="lightboxImage" src="" alt="证书大图">
+  </div>
+
+  <script>
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!reducedMotion) {
+      document.body.classList.add("motion-ready");
+
+      document.querySelectorAll("h1, h2").forEach((target) => {
+        const text = target.textContent.trim();
+        target.setAttribute("aria-label", text);
+        target.textContent = "";
+
+        Array.from(text).forEach((char, index) => {
+          const span = document.createElement("span");
+          span.className = "split-char";
+          span.style.setProperty("--char-index", index);
+          span.setAttribute("aria-hidden", "true");
+          span.textContent = char === " " ? "\u00A0" : char;
+          target.appendChild(span);
+        });
+      });
+
+      requestAnimationFrame(() => {
+        document.querySelector("h1")?.classList.add("split-in");
+      });
+
+      const splitObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("split-in");
+            splitObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .42 });
+
+      document.querySelectorAll("h2").forEach((heading) => splitObserver.observe(heading));
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .14 });
+
+      document.querySelectorAll(".profile-photo-card, .console, .panel, .award-gallery, .intern-card, .project-card, .portfolio-card, .contact-card").forEach((item, index) => {
+        item.classList.add("reveal-item");
+        item.style.setProperty("--reveal-delay", `${(index % 4) * 70}ms`);
+        revealObserver.observe(item);
+      });
+    }
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    document.querySelectorAll(".award-thumb").forEach((button) => {
+      button.addEventListener("click", () => {
+        lightboxImage.src = button.dataset.img;
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+      });
+    });
+    document.getElementById("lightboxClose").addEventListener("click", () => {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+    });
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) document.getElementById("lightboxClose").click();
+    });
+
+    const menuButton = document.getElementById("menuButton");
+    const mobilePanel = document.getElementById("mobilePanel");
+    menuButton.addEventListener("click", () => mobilePanel.classList.toggle("open"));
+    mobilePanel.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => mobilePanel.classList.remove("open")));
+
+    const canvas = document.getElementById("signalCanvas");
+    const context = canvas.getContext("2d");
+    let nodes = [];
+    let width = 0;
+    let height = 0;
+    let frame = 0;
+    let mouse = { x: .62, y: .38 };
+
+    function seeded(seed) {
+      let state = seed >>> 0;
+      return () => {
+        state = (state * 1664525 + 1013904223) >>> 0;
+        return state / 4294967296;
+      };
+    }
+
+    function resizeCanvas() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas.offsetWidth;
+      height = canvas.offsetHeight;
+      canvas.width = Math.floor(width * ratio);
+      canvas.height = Math.floor(height * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      buildNodes();
+    }
+
+    function buildNodes() {
+      const rand = seeded(612315);
+      const count = Math.max(30, Math.floor(width / 36));
+      nodes = Array.from({ length: count }, (_, index) => {
+        const lane = index % 3;
+        const x = width * (.08 + rand() * .84);
+        const y = height * (.12 + rand() * .72);
+        return {
+          x,
+          y,
+          baseX: x,
+          baseY: y,
+          r: 2 + rand() * 3.5,
+          lane,
+          phase: rand() * Math.PI * 2,
+          type: rand() > .7 ? "gate" : rand() > .48 ? "agent" : "task"
+        };
+      });
+    }
+
+    function drawSignal() {
+      frame += .006;
+      context.clearRect(0, 0, width, height);
+
+      nodes.forEach((node, index) => {
+        const pullX = (mouse.x * width - node.baseX) * .012;
+        const pullY = (mouse.y * height - node.baseY) * .012;
+        node.x = node.baseX + Math.sin(frame * 4 + node.phase) * (9 + node.lane * 1.5) + pullX;
+        node.y = node.baseY + Math.cos(frame * 3 + node.phase) * (7 + node.lane * 1.2) + pullY;
+
+        for (let j = index + 1; j < nodes.length; j++) {
+          const other = nodes[j];
+          const dx = node.x - other.x;
+          const dy = node.y - other.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance < 150 && (node.lane === other.lane || distance < 76)) {
+            const opacity = Math.max(0, .2 - distance / 760);
+            context.strokeStyle = `rgba(21, 23, 26, ${opacity})`;
+            context.lineWidth = 1;
+            context.beginPath();
+            context.moveTo(node.x, node.y);
+            context.lineTo(other.x, other.y);
+            context.stroke();
+          }
+        }
+      });
+
+      nodes.forEach((node) => {
+        const color = node.type === "agent" ? "0,185,173" : node.type === "gate" ? "238,83,71" : "21,23,26";
+        context.fillStyle = `rgba(${color}, .9)`;
+        context.strokeStyle = "rgba(247,245,239,.95)";
+        context.lineWidth = 2;
+        context.beginPath();
+        context.arc(node.x, node.y, node.r, 0, Math.PI * 2);
+        context.fill();
+        context.stroke();
+      });
+
+      requestAnimationFrame(drawSignal);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    document.querySelector(".hero").addEventListener("mousemove", (event) => {
+      const rect = event.currentTarget.getBoundingClientRect();
+      mouse.x = (event.clientX - rect.left) / rect.width;
+      mouse.y = (event.clientY - rect.top) / rect.height;
+    });
+
+    if (!reducedMotion) {
+      resizeCanvas();
+      drawSignal();
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        document.getElementById("lightboxClose").click();
+      }
+    });
+  </script>
+</body>
+</html>
